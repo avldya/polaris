@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Bot, ChevronDown, Clock, Loader2, Square } from "lucide-react";
-import { api } from "@multica/core/api";
-import { useWSEvent, useWSReconnect } from "@multica/core/realtime";
-import type { TaskMessagePayload } from "@multica/core/types/events";
-import type { AgentTask } from "@multica/core/types/agent";
+import { api } from "@polaris/core/api";
+import { useWSEvent, useWSReconnect } from "@polaris/core/realtime";
+import type { TaskMessagePayload } from "@polaris/core/types/events";
+import type { AgentTask } from "@polaris/core/types/agent";
 import { toast } from "sonner";
 import { ActorAvatar } from "../../common/actor-avatar";
-import { useActorName } from "@multica/core/workspace/hooks";
+import { useActorName } from "@polaris/core/workspace/hooks";
 import {
   TranscriptButton,
   buildTimeline,

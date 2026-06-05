@@ -1,4 +1,4 @@
-import nextConfig from "@multica/eslint-config/next";
+import nextConfig from "@polaris/eslint-config/next";
 
 export default [
   ...nextConfig,

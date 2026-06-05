@@ -7,14 +7,14 @@ import (
 	"log/slog"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/analytics"
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/issueguard"
-	"github.com/multica-ai/multica/server/internal/issueposition"
-	obsmetrics "github.com/multica-ai/multica/server/internal/metrics"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
-	"github.com/multica-ai/multica/server/pkg/protocol"
+	"github.com/polaris/polaris/server/internal/analytics"
+	"github.com/polaris/polaris/server/internal/events"
+	"github.com/polaris/polaris/server/internal/issueguard"
+	"github.com/polaris/polaris/server/internal/issueposition"
+	obsmetrics "github.com/polaris/polaris/server/internal/metrics"
+	"github.com/polaris/polaris/server/internal/util"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/pkg/protocol"
 )
 
 // IssueService is the single service-layer entry point for creating issues.

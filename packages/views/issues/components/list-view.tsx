@@ -15,14 +15,14 @@ import {
   type DragOverEvent,
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, arrayMove } from "@dnd-kit/sortable";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@multica/ui/components/ui/tooltip";
-import { Button } from "@multica/ui/components/ui/button";
-import type { Issue, IssueStatus } from "@multica/core/types";
-import { useLoadMoreByStatus } from "@multica/core/issues/mutations";
-import type { IssueSortParam, MyIssuesFilter } from "@multica/core/issues/queries";
-import { useModalStore } from "@multica/core/modals";
-import { useViewStore } from "@multica/core/issues/stores/view-store-context";
-import { useIssueSelectionStore } from "@multica/core/issues/stores/selection-store";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@polaris/ui/components/ui/tooltip";
+import { Button } from "@polaris/ui/components/ui/button";
+import type { Issue, IssueStatus } from "@polaris/core/types";
+import { useLoadMoreByStatus } from "@polaris/core/issues/mutations";
+import type { IssueSortParam, MyIssuesFilter } from "@polaris/core/issues/queries";
+import { useModalStore } from "@polaris/core/modals";
+import { useViewStore } from "@polaris/core/issues/stores/view-store-context";
+import { useIssueSelectionStore } from "@polaris/core/issues/stores/selection-store";
 import { StatusHeading } from "./status-heading";
 import { ListRow, DraggableListRow, type ChildProgress } from "./list-row";
 import { InfiniteScrollSentinel } from "./infinite-scroll-sentinel";

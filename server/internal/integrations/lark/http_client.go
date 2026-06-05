@@ -35,7 +35,7 @@ import (
 const (
 	// defaultLarkBaseURL is the production 飞书 (mainland) open-platform
 	// host. Operators on the Lark international tenant set
-	// MULTICA_LARK_HTTP_BASE_URL to https://open.larksuite.com; tests
+	// POLARIS_LARK_HTTP_BASE_URL to https://open.larksuite.com; tests
 	// substitute an httptest.Server URL.
 	defaultLarkBaseURL = "https://open.feishu.cn"
 
@@ -46,7 +46,7 @@ const (
 
 	// defaultRequestTimeout is the per-call HTTP timeout. Lark's API
 	// is normally well under 1s; we leave headroom for cross-region
-	// latency from a self-hosted Multica deployment to feishu.cn.
+	// latency from a self-hosted Polaris deployment to feishu.cn.
 	defaultRequestTimeout = 10 * time.Second
 
 	// Lark's "invalid tenant_access_token" / "tenant_access_token
@@ -99,7 +99,7 @@ func (c HTTPClientConfig) withDefaults() HTTPClientConfig {
 // NewHTTPAPIClient constructs the real APIClient that speaks to Lark's
 // open platform over HTTPS. Per-installation credentials flow in via
 // each call's InstallationCredentials parameter; tokens are cached
-// keyed by app_id so a single Multica server reuses Lark's
+// keyed by app_id so a single Polaris server reuses Lark's
 // tenant_access_token across calls to the same app.
 func NewHTTPAPIClient(cfg HTTPClientConfig) APIClient {
 	cfg = cfg.withDefaults()
@@ -710,14 +710,14 @@ func bindingPromptTemplate(bindURL string) (string, error) {
 		"config": map[string]any{"wide_screen_mode": true},
 		"header": map[string]any{
 			"template": "blue",
-			"title":    map[string]any{"tag": "plain_text", "content": "Multica"},
+			"title":    map[string]any{"tag": "plain_text", "content": "Polaris"},
 		},
 		"elements": []any{
 			map[string]any{
 				"tag": "div",
 				"text": map[string]any{
 					"tag":     "lark_md",
-					"content": "你还没有绑定 Multica 账户。点击下方按钮完成绑定后即可使用此 Agent。",
+					"content": "你还没有绑定 Polaris 账户。点击下方按钮完成绑定后即可使用此 Agent。",
 				},
 			},
 			map[string]any{

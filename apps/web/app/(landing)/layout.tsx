@@ -19,13 +19,12 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      name: "Multica",
-      url: "https://www.multica.ai",
-      sameAs: ["https://github.com/multica-ai/multica"],
+      name: "Polaris",
+      url: "https://www.polaris.app",
     },
     {
       "@type": "SoftwareApplication",
-      name: "Multica",
+      name: "Polaris",
       applicationCategory: "ProjectManagement",
       operatingSystem: "Web",
       description:

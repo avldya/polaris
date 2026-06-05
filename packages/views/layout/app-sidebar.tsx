@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "@multica/ui/lib/utils";
-import { useScrollFade } from "@multica/ui/hooks/use-scroll-fade";
+import { cn } from "@polaris/ui/lib/utils";
+import { useScrollFade } from "@polaris/ui/hooks/use-scroll-fade";
 import { AppLink, useNavigation } from "../navigation";
 import { HelpLauncher } from "./help-launcher";
 import {
@@ -36,12 +36,12 @@ import {
   Users,
 } from "lucide-react";
 import { WorkspaceAvatar } from "../workspace/workspace-avatar";
-import { ActorAvatar } from "@multica/ui/components/common/actor-avatar";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@multica/ui/components/ui/tooltip";
-import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@multica/ui/components/ui/collapsible";
+import { ActorAvatar } from "@polaris/ui/components/common/actor-avatar";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@polaris/ui/components/ui/tooltip";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@polaris/ui/components/ui/collapsible";
 import { StatusIcon } from "../issues/components/status-icon";
-import { useIssueDraftStore } from "@multica/core/issues/stores/draft-store";
-import { openCreateIssueWithPreference } from "@multica/core/issues/stores/create-mode-store";
+import { useIssueDraftStore } from "@polaris/core/issues/stores/draft-store";
+import { openCreateIssueWithPreference } from "@polaris/core/issues/stores/create-mode-store";
 import {
   Sidebar,
   SidebarContent,
@@ -54,7 +54,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@multica/ui/components/ui/sidebar";
+} from "@polaris/ui/components/ui/sidebar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -63,22 +63,22 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@multica/ui/components/ui/dropdown-menu";
-import { useAuthStore } from "@multica/core/auth";
-import { useCurrentWorkspace, useWorkspacePaths, paths } from "@multica/core/paths";
-import { workspaceListOptions, myInvitationListOptions, workspaceKeys } from "@multica/core/workspace/queries";
-import { resolvePublicFileUrl } from "@multica/core/workspace/avatar-url";
+} from "@polaris/ui/components/ui/dropdown-menu";
+import { useAuthStore } from "@polaris/core/auth";
+import { useCurrentWorkspace, useWorkspacePaths, paths } from "@polaris/core/paths";
+import { workspaceListOptions, myInvitationListOptions, workspaceKeys } from "@polaris/core/workspace/queries";
+import { resolvePublicFileUrl } from "@polaris/core/workspace/avatar-url";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { inboxKeys, deduplicateInboxItems } from "@multica/core/inbox/queries";
-import { api, ApiError } from "@multica/core/api";
-import { useModalStore } from "@multica/core/modals";
-import { useConfigStore } from "@multica/core/config";
-import { useMyRuntimesNeedUpdate } from "@multica/core/runtimes/hooks";
-import { pinListOptions } from "@multica/core/pins/queries";
-import { useDeletePin, useReorderPins } from "@multica/core/pins/mutations";
-import { issueDetailOptions } from "@multica/core/issues/queries";
-import { projectDetailOptions } from "@multica/core/projects/queries";
-import type { PinnedItem } from "@multica/core/types";
+import { inboxKeys, deduplicateInboxItems } from "@polaris/core/inbox/queries";
+import { api, ApiError } from "@polaris/core/api";
+import { useModalStore } from "@polaris/core/modals";
+import { useConfigStore } from "@polaris/core/config";
+import { useMyRuntimesNeedUpdate } from "@polaris/core/runtimes/hooks";
+import { pinListOptions } from "@polaris/core/pins/queries";
+import { useDeletePin, useReorderPins } from "@polaris/core/pins/mutations";
+import { issueDetailOptions } from "@polaris/core/issues/queries";
+import { projectDetailOptions } from "@polaris/core/projects/queries";
+import type { PinnedItem } from "@polaris/core/types";
 import { useLogout } from "../auth";
 import { ProjectIcon } from "../projects/components/project-icon";
 import { useT } from "../i18n";
@@ -485,7 +485,7 @@ export function AppSidebar({ topSlot, searchSlot, headerClassName, headerStyle }
                         )}
                       </span>
                       <span className="flex-1 truncate font-medium">
-                        {workspace?.name ?? "Multica"}
+                        {workspace?.name ?? "Polaris"}
                       </span>
                       <ChevronDown className="size-3 text-muted-foreground" />
                     </SidebarMenuButton>

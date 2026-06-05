@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@multica/ui/lib/utils";
-import { UnicodeSpinner } from "@multica/ui/components/common/unicode-spinner";
-import type { AgentAvailability } from "@multica/core/agents";
-import type { ChatPendingTask, TaskMessagePayload } from "@multica/core/types";
+import { cn } from "@polaris/ui/lib/utils";
+import { UnicodeSpinner } from "@polaris/ui/components/common/unicode-spinner";
+import type { AgentAvailability } from "@polaris/core/agents";
+import type { ChatPendingTask, TaskMessagePayload } from "@polaris/core/types";
 import { formatElapsedSecs } from "../lib/format";
 import { useT } from "../../i18n";
 

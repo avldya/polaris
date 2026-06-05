@@ -1,14 +1,14 @@
 "use client";
 
-import { DashboardLayout } from "@multica/views/layout";
-import { MulticaIcon } from "@multica/ui/components/common/multica-icon";
-import { SearchCommand, SearchTrigger } from "@multica/views/search";
-import { ChatFab, ChatWindow } from "@multica/views/chat";
+import { DashboardLayout } from "@polaris/views/layout";
+import { PolarisIcon } from "@polaris/ui/components/common/polaris-icon";
+import { SearchCommand, SearchTrigger } from "@polaris/views/search";
+import { ChatFab, ChatWindow } from "@polaris/views/chat";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <DashboardLayout
-      loadingIndicator={<MulticaIcon className="size-6" />}
+      loadingIndicator={<PolarisIcon className="size-6" />}
       searchSlot={<SearchTrigger />}
       extra={
         <>

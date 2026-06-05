@@ -1,19 +1,19 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { Agent, AgentRuntime } from "@multica/core/types";
-import { useAgentPresenceDetail } from "@multica/core/agents";
-import { useWorkspaceId } from "@multica/core/hooks";
+import type { Agent, AgentRuntime } from "@polaris/core/types";
+import { useAgentPresenceDetail } from "@polaris/core/agents";
+import { useWorkspaceId } from "@polaris/core/hooks";
 import {
   deriveRuntimeHealth,
   type RuntimeHealth,
-} from "@multica/core/runtimes";
-import { agentListOptions, memberListOptions } from "@multica/core/workspace/queries";
-import { resolvePublicFileUrl } from "@multica/core/workspace/avatar-url";
-import { runtimeListOptions } from "@multica/core/runtimes/queries";
-import { useWorkspacePaths } from "@multica/core/paths";
-import { ActorAvatar as ActorAvatarBase } from "@multica/ui/components/common/actor-avatar";
-import { Skeleton } from "@multica/ui/components/ui/skeleton";
+} from "@polaris/core/runtimes";
+import { agentListOptions, memberListOptions } from "@polaris/core/workspace/queries";
+import { resolvePublicFileUrl } from "@polaris/core/workspace/avatar-url";
+import { runtimeListOptions } from "@polaris/core/runtimes/queries";
+import { useWorkspacePaths } from "@polaris/core/paths";
+import { ActorAvatar as ActorAvatarBase } from "@polaris/ui/components/common/actor-avatar";
+import { Skeleton } from "@polaris/ui/components/ui/skeleton";
 import { AppLink } from "../../navigation";
 import { HealthIcon } from "../../runtimes/components/shared";
 import { availabilityConfig } from "../presence";

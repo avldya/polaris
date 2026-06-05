@@ -1,13 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useAuthStore } from "@multica/core/auth";
-import { docsHrefForLocale, useLocale } from "../i18n";
-import { GitHubMark, githubUrl, heroButtonClassName } from "./shared";
+import { useLocale } from "../i18n";
 
 export function HowItWorksSection() {
-  const { t, locale } = useLocale();
-  const user = useAuthStore((s) => s.user);
+  const { t } = useLocale();
 
   return (
     <section id="how-it-works" className="bg-[#05070b] text-white">
@@ -38,27 +34,6 @@ export function HowItWorksSection() {
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="mt-14 flex flex-wrap items-center gap-4">
-          <Link href={user ? "/" : "/login"} className={heroButtonClassName("solid")}>
-            {user ? t.header.dashboard : t.howItWorks.cta}
-          </Link>
-          <Link
-            href={docsHrefForLocale(locale)}
-            className={heroButtonClassName("ghost")}
-          >
-            {t.howItWorks.ctaDocs}
-          </Link>
-          <Link
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={heroButtonClassName("ghost")}
-          >
-            <GitHubMark className="size-4" />
-            {t.howItWorks.ctaGithub}
-          </Link>
         </div>
       </div>
     </section>

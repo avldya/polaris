@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/util"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // HubQueries is the narrow subset of *db.Queries the Hub needs for

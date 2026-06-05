@@ -4,21 +4,21 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useInfiniteQuery, useQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { Minus, Maximize2, Minimize2, ChevronDown, Plus, Check, Trash2, Pencil, Loader2, Square } from "lucide-react";
-import { Button } from "@multica/ui/components/ui/button";
-import { cn } from "@multica/ui/lib/utils";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@multica/ui/components/ui/tooltip";
+import { Button } from "@polaris/ui/components/ui/button";
+import { cn } from "@polaris/ui/lib/utils";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@polaris/ui/components/ui/tooltip";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@multica/ui/components/ui/popover";
-import { useWorkspaceId } from "@multica/core/hooks";
-import { useAuthStore } from "@multica/core/auth";
-import { agentListOptions, memberListOptions } from "@multica/core/workspace/queries";
-import { canAssignAgent } from "@multica/views/issues/components";
-import { api } from "@multica/core/api";
-import { useAgentPresenceDetail, useWorkspaceAgentAvailability } from "@multica/core/agents";
-import { useFileUpload } from "@multica/core/hooks/use-file-upload";
+} from "@polaris/ui/components/ui/popover";
+import { useWorkspaceId } from "@polaris/core/hooks";
+import { useAuthStore } from "@polaris/core/auth";
+import { agentListOptions, memberListOptions } from "@polaris/core/workspace/queries";
+import { canAssignAgent } from "@polaris/views/issues/components";
+import { api } from "@polaris/core/api";
+import { useAgentPresenceDetail, useWorkspaceAgentAvailability } from "@polaris/core/agents";
+import { useFileUpload } from "@polaris/core/hooks/use-file-upload";
 import { ActorAvatar } from "../../common/actor-avatar";
 import {
   PickerEmpty,
@@ -35,21 +35,21 @@ import {
   pendingChatTaskOptions,
   pendingChatTasksOptions,
   chatKeys,
-} from "@multica/core/chat/queries";
+} from "@polaris/core/chat/queries";
 import {
   useCreateChatSession,
   useDeleteChatSession,
   useMarkChatSessionRead,
   useUpdateChatSession,
-} from "@multica/core/chat/mutations";
-import { useChatStore } from "@multica/core/chat";
+} from "@polaris/core/chat/mutations";
+import { useChatStore } from "@polaris/core/chat";
 import { ChatMessageList, ChatMessageSkeleton } from "./chat-message-list";
 import { ChatInput } from "./chat-input";
 import { ChatResizeHandles } from "./chat-resize-handles";
 import { useChatContextItems } from "./use-chat-context-items";
 import { useChatResize } from "./use-chat-resize";
-import { createLogger } from "@multica/core/logger";
-import type { Agent, ChatMessage, ChatMessagesPage, ChatPendingTask, ChatSession, PendingChatTasksResponse } from "@multica/core/types";
+import { createLogger } from "@polaris/core/logger";
+import type { Agent, ChatMessage, ChatMessagesPage, ChatPendingTask, ChatSession, PendingChatTasksResponse } from "@polaris/core/types";
 import { useT } from "../../i18n";
 
 const uiLogger = createLogger("chat.ui");

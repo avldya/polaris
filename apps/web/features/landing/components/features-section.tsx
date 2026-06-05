@@ -18,14 +18,14 @@ import {
   Sparkles,
   UserMinus,
 } from "lucide-react";
-import { cn } from "@multica/ui/lib/utils";
+import { cn } from "@polaris/ui/lib/utils";
 import { ImageIcon } from "./shared";
 import { useLocale } from "../i18n";
 import type { LandingDict } from "../i18n";
-import { StatusIcon, PriorityIcon } from "@multica/views/issues/components";
-import { STATUS_CONFIG } from "@multica/core/issues/config/status";
-import { PRIORITY_CONFIG } from "@multica/core/issues/config/priority";
-import type { IssueStatus, IssuePriority } from "@multica/core/types";
+import { StatusIcon, PriorityIcon } from "@polaris/views/issues/components";
+
+
+import type { IssueStatus, IssuePriority } from "@polaris/core/types";
 
 /* ------------------------------------------------------------------ */
 /*  Mock ActorAvatar — mirrors the real ActorAvatar styling exactly     */
@@ -78,10 +78,10 @@ const mockTimeline = [
   {
     type: "activity" as const,
     actorType: "member" as const,
-    initials: "AR",
-    name: "Alex Rivera",
-    action: "assigned to Claude",
-    time: "3:02 PM",
+    initials: "陈",
+    name: "陈晓",
+    action: "指派给 Claude",
+    time: "15:02",
     statusIcon: null,
   },
   {
@@ -89,36 +89,36 @@ const mockTimeline = [
     actorType: "agent" as const,
     initials: "",
     name: "Claude",
-    action: "changed status from Todo to In Progress",
-    time: "3:02 PM",
+    action: "将状态从「待办」改为「进行中」",
+    time: "15:02",
     statusIcon: "in_progress" as const,
   },
   {
     type: "comment" as const,
     actorType: "member" as const,
-    initials: "AR",
-    name: "Alex Rivera",
-    time: "10 min",
+    initials: "陈",
+    name: "陈晓",
+    time: "10 分钟前",
     content:
-      "The current error responses are inconsistent across handlers — need a unified format with error codes.",
+      "这次季度会的纪要还没整理，麻烦把要点和待办梳理出来，按人分派。",
   },
   {
     type: "comment" as const,
     actorType: "agent" as const,
     initials: "",
     name: "Claude",
-    time: "6 min",
+    time: "6 分钟前",
     content:
-      "I've standardized error responses across 14 handlers. Each error now includes a code, message, and request_id. PR #43 is ready for review.",
+      "已从 3 份会议记录提炼出 12 条要点和 8 个行动项，每项都标注了负责人和截止日期，汇总文档已生成。",
   },
   {
     type: "comment" as const,
     actorType: "member" as const,
-    initials: "AR",
-    name: "Alex Rivera",
-    time: "3 min",
+    initials: "陈",
+    name: "陈晓",
+    time: "3 分钟前",
     content:
-      "Looking good. Make sure to preserve the existing HTTP status codes — some of our frontend relies on specific codes like 409.",
+      "看起来不错。把市场部那两项的截止日期统一对齐到月底评审。",
   },
 ];
 
@@ -130,15 +130,32 @@ type Assignee = {
 };
 
 const allAssignees: Assignee[] = [
-  { type: null, id: null, name: "Unassigned" },
-  { type: "member", id: "ar", name: "Alex Rivera", initials: "AR" },
-  { type: "member", id: "sk", name: "Sarah Kim", initials: "SK" },
+  { type: null, id: null, name: "未指派" },
+  { type: "member", id: "ar", name: "陈晓", initials: "陈" },
+  { type: "member", id: "sk", name: "林悦", initials: "林" },
   { type: "agent", id: "claude", name: "Claude" },
-  { type: "agent", id: "tina", name: "Tina-dev" },
+  { type: "agent", id: "tina", name: "小智" },
 ];
 
 const statusCycle: IssueStatus[] = ["backlog", "todo", "in_progress", "in_review", "done"];
 const priorityCycle: IssuePriority[] = ["none", "low", "medium", "high", "urgent"];
+
+// Local zh labels for the marketing demo only — the real app keeps using the
+// shared STATUS_CONFIG / PRIORITY_CONFIG, which are not locale-aware here.
+const STATUS_LABELS_ZH: Record<string, string> = {
+  backlog: "待规划",
+  todo: "待办",
+  in_progress: "进行中",
+  in_review: "评审中",
+  done: "已完成",
+};
+const PRIORITY_LABELS_ZH: Record<string, string> = {
+  none: "无",
+  low: "低",
+  medium: "中",
+  high: "高",
+  urgent: "紧急",
+};
 
 function TeammatesVisual() {
   const [status, setStatus] = useState<IssueStatus>("in_progress");
@@ -163,11 +180,11 @@ function TeammatesVisual() {
       {/* Header bar */}
       <div className="flex h-10 shrink-0 items-center border-b bg-background px-4 text-sm">
         <div className="flex items-center gap-1.5 min-w-0 text-xs">
-          <span className="text-muted-foreground">Multica Demo</span>
+          <span className="text-muted-foreground">Polaris 演示</span>
           <ChevronRight className="h-3 w-3 text-muted-foreground/50 shrink-0" />
           <span className="text-muted-foreground">MUL-18</span>
           <ChevronRight className="h-3 w-3 text-muted-foreground/50 shrink-0" />
-          <span className="truncate">Refactor API error handling middleware</span>
+          <span className="truncate">整理季度会议纪要并分派行动项</span>
         </div>
       </div>
 
@@ -175,17 +192,17 @@ function TeammatesVisual() {
         {/* Main content area */}
         <div className="flex-1 overflow-hidden px-8 py-5">
           <h3 className="text-lg font-bold leading-snug tracking-tight">
-            Refactor API error handling middleware
+            整理季度会议纪要并分派行动项
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            Standardize error responses across all endpoints.
+            从会议记录中提炼要点，输出待办清单并分派到人。
           </p>
 
           <div className="my-4 border-t" />
 
           <div className="flex items-center justify-between">
-            <h4 className="text-sm font-semibold">Activity</h4>
-            <span className="text-xs text-muted-foreground">Subscribe</span>
+            <h4 className="text-sm font-semibold">动态</h4>
+            <span className="text-xs text-muted-foreground">订阅</span>
           </div>
 
           <div className="mt-3 flex flex-col gap-2.5">
@@ -225,25 +242,25 @@ function TeammatesVisual() {
           </div>
         </div>
 
-        {/* Properties sidebar */}
+        {/* 属性 sidebar */}
         <div className="w-[220px] shrink-0 overflow-hidden border-l">
           <div className="p-4 space-y-4">
             <div>
               <div className="flex items-center gap-1 text-xs font-medium mb-2">
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground rotate-90" />
-                Properties
+                属性
               </div>
               <div className="space-y-0.5 pl-2">
                 {/* Status — clickable with dropdown */}
                 <div className="relative">
-                  <PropRow label="Status">
+                  <PropRow label="状态">
                     <button
                       type="button"
                       className="flex items-center gap-1.5 cursor-pointer rounded px-1 -mx-1 hover:bg-accent/30 transition-colors"
                       onClick={() => { setStatusOpen(!statusOpen); setPriorityOpen(false); }}
                     >
                       <StatusIcon status={status} className="h-3.5 w-3.5 shrink-0" />
-                      <span>{STATUS_CONFIG[status].label}</span>
+                      <span>{STATUS_LABELS_ZH[status]}</span>
                     </button>
                   </PropRow>
                   {statusOpen && (
@@ -259,7 +276,7 @@ function TeammatesVisual() {
                           onClick={() => { setStatus(s); setStatusOpen(false); }}
                         >
                           <StatusIcon status={s} className="h-3.5 w-3.5 shrink-0" />
-                          {STATUS_CONFIG[s].label}
+                          {STATUS_LABELS_ZH[s]}
                           {s === status && <Check className="ml-auto h-3.5 w-3.5" />}
                         </button>
                       ))}
@@ -269,14 +286,14 @@ function TeammatesVisual() {
 
                 {/* Priority — clickable with dropdown */}
                 <div className="relative">
-                  <PropRow label="Priority">
+                  <PropRow label="优先级">
                     <button
                       type="button"
                       className="flex items-center gap-1.5 cursor-pointer rounded px-1 -mx-1 hover:bg-accent/30 transition-colors"
                       onClick={() => { setPriorityOpen(!priorityOpen); setStatusOpen(false); }}
                     >
                       <PriorityIcon priority={priority} />
-                      <span>{PRIORITY_CONFIG[priority].label}</span>
+                      <span>{PRIORITY_LABELS_ZH[priority]}</span>
                     </button>
                   </PropRow>
                   {priorityOpen && (
@@ -292,7 +309,7 @@ function TeammatesVisual() {
                           onClick={() => { setPriority(p); setPriorityOpen(false); }}
                         >
                           <PriorityIcon priority={p} />
-                          {PRIORITY_CONFIG[p].label}
+                          {PRIORITY_LABELS_ZH[p]}
                           {p === priority && <Check className="ml-auto h-3.5 w-3.5" />}
                         </button>
                       ))}
@@ -301,7 +318,7 @@ function TeammatesVisual() {
                 </div>
 
                 {/* Assignee — clickable to toggle picker */}
-                <PropRow label="Assignee">
+                <PropRow label="负责人">
                   <button
                     type="button"
                     className="flex items-center gap-1.5 cursor-pointer rounded px-1 -mx-1 hover:bg-accent/30 transition-colors"
@@ -313,7 +330,7 @@ function TeammatesVisual() {
                         <span>{assignee.name}</span>
                       </>
                     ) : (
-                      <span className="text-muted-foreground">Unassigned</span>
+                      <span className="text-muted-foreground">未指派</span>
                     )}
                   </button>
                 </PropRow>
@@ -324,7 +341,7 @@ function TeammatesVisual() {
             {pickerOpen && (
               <div className="overflow-hidden rounded-md border bg-popover shadow-md">
                 <div className="border-b px-3 py-1.5 text-xs text-muted-foreground">
-                  Assign to...
+                  指派给…
                 </div>
                 <div className="p-1">
                   <button
@@ -336,12 +353,12 @@ function TeammatesVisual() {
                     onClick={() => { setAssignee(allAssignees[0]!); setPickerOpen(false); }}
                   >
                     <UserMinus className="h-3.5 w-3.5" />
-                    <span>Unassigned</span>
+                    <span>未指派</span>
                     {!assignee.type && <Check className="ml-auto h-3.5 w-3.5" />}
                   </button>
                 </div>
                 <div className="px-3 py-0.5">
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Members</span>
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">成员</span>
                 </div>
                 <div className="p-1 pt-0">
                   {allAssignees.filter((a) => a.type === "member").map((m) => (
@@ -361,7 +378,7 @@ function TeammatesVisual() {
                   ))}
                 </div>
                 <div className="px-3 py-0.5">
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Agents</span>
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">智能体</span>
                 </div>
                 <div className="p-1 pt-0">
                   {allAssignees.filter((a) => a.type === "agent").map((a) => (
@@ -396,22 +413,22 @@ function TeammatesVisual() {
 /* ------------------------------------------------------------------ */
 
 const mockToolCalls = [
-  { type: "thinking" as const, content: "Analyzing the error handling patterns across all 14 handler files…" },
-  { type: "tool_use" as const, tool: "Read", summary: "server/internal/handler/issue.go" },
-  { type: "tool_result" as const, preview: "func (h *IssueHandler) Create(w http.ResponseWriter, r *http.Request) { …" },
-  { type: "tool_use" as const, tool: "Edit", summary: "server/internal/handler/issue.go — replace writeJSON error calls" },
-  { type: "tool_result" as const, preview: "Updated 3 error responses to use writeError() helper" },
-  { type: "thinking" as const, content: "Now checking handler/comment.go for the same inconsistent patterns…" },
-  { type: "tool_use" as const, tool: "Read", summary: "server/internal/handler/comment.go" },
-  { type: "tool_result" as const, preview: "func (h *CommentHandler) Create(w http.ResponseWriter, r *http.Request) { …" },
-  { type: "tool_use" as const, tool: "Bash", summary: "go test ./internal/handler/ -run TestErrorResponses" },
-  { type: "tool_result" as const, preview: "ok  \tgithub.com/multica/server/internal/handler\t0.847s" },
+  { type: "thinking" as const, content: "正在通读 3 份会议记录，提炼关键决议与待办…" },
+  { type: "tool_use" as const, tool: "读取", summary: "会议记录-2026Q3.docx" },
+  { type: "tool_result" as const, preview: "已解析 3 份记录，共 42 段发言" },
+  { type: "tool_use" as const, tool: "提炼", summary: "关键决议与行动项" },
+  { type: "tool_result" as const, preview: "识别出 12 条要点、8 个行动项" },
+  { type: "thinking" as const, content: "正在为每个行动项匹配负责人与截止日期…" },
+  { type: "tool_use" as const, tool: "起草", summary: "季度纪要汇总.md" },
+  { type: "tool_result" as const, preview: "已生成结构化纪要，含要点、行动项与负责人" },
+  { type: "tool_use" as const, tool: "分派", summary: "将 8 个行动项创建为子任务并通知负责人" },
+  { type: "tool_result" as const, preview: "已创建 8 个子任务，并 @ 通知对应成员" },
 ];
 
 const mockTaskHistory = [
-  { status: "completed" as const, title: "Set up error response types", duration: "2m 14s" },
-  { status: "completed" as const, title: "Migrate issue handler", duration: "3m 41s" },
-  { status: "running" as const, title: "Migrate comment handler", duration: "1m 22s" },
+  { status: "completed" as const, title: "提炼会议要点", duration: "1m 12s" },
+  { status: "completed" as const, title: "生成纪要汇总", duration: "2m 03s" },
+  { status: "running" as const, title: "分派行动项", duration: "0m 48s" },
 ];
 
 function AutonomousVisual() {
@@ -422,11 +439,11 @@ function AutonomousVisual() {
       {/* Header bar */}
       <div className="flex h-10 shrink-0 items-center border-b bg-background px-4 text-sm">
         <div className="flex items-center gap-1.5 min-w-0 text-xs">
-          <span className="text-muted-foreground">Multica Demo</span>
+          <span className="text-muted-foreground">Polaris 演示</span>
           <ChevronRight className="h-3 w-3 text-muted-foreground/50 shrink-0" />
           <span className="text-muted-foreground">MUL-18</span>
           <ChevronRight className="h-3 w-3 text-muted-foreground/50 shrink-0" />
-          <span className="truncate">Refactor API error handling middleware</span>
+          <span className="truncate">整理季度会议纪要并分派行动项</span>
         </div>
       </div>
 
@@ -440,10 +457,10 @@ function AutonomousVisual() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-medium">
               <Loader2 className="h-3 w-3 animate-spin text-info" />
-              Agent is working
+              Agent 工作中
             </div>
             <span className="ml-auto text-xs tabular-nums text-muted-foreground">7m 17s</span>
-            <span className="text-xs text-muted-foreground">10 tool calls</span>
+            <span className="text-xs text-muted-foreground">10 步操作</span>
           </div>
 
           {/* Tool call timeline */}
@@ -490,7 +507,7 @@ function AutonomousVisual() {
                   onClick={() => setExpanded(isExpanded ? null : i)}
                 >
                   <ChevronRight className={cn("h-3 w-3 shrink-0 text-muted-foreground transition-transform", isExpanded && "rotate-90")} />
-                  <span className="shrink-0 text-muted-foreground">result:</span>
+                  <span className="shrink-0 text-muted-foreground">结果：</span>
                   <span className="truncate text-muted-foreground">{item.preview}</span>
                 </button>
               );
@@ -500,7 +517,7 @@ function AutonomousVisual() {
 
         {/* Task run history */}
         <div className="mt-4">
-          <span className="text-xs font-medium text-muted-foreground">Task execution history</span>
+          <span className="text-xs font-medium text-muted-foreground">任务执行历史</span>
           <div className="mt-2 space-y-1.5">
             {mockTaskHistory.map((task, i) => (
               <div key={i} className="flex items-center gap-2 text-xs">
@@ -527,17 +544,17 @@ function AutonomousVisual() {
 /* ------------------------------------------------------------------ */
 
 const mockSkills = [
-  { name: "Deploy to staging", description: "Run staging deploy pipeline", files: 3, selected: false },
-  { name: "Write migration", description: "Generate and validate SQL migration", files: 4, selected: true },
-  { name: "Review PR", description: "Code review with style guide checks", files: 2, selected: false },
-  { name: "Write tests", description: "Generate unit and integration tests", files: 3, selected: false },
+  { name: "整理会议纪要", description: "从记录中提炼要点与行动项", files: 3, selected: false },
+  { name: "生成周报", description: "汇总本周进展并输出周报", files: 4, selected: true },
+  { name: "客户回复", description: "按知识库生成回复草稿", files: 2, selected: false },
+  { name: "数据汇总", description: "汇总多表数据并生成图表", files: 3, selected: false },
 ];
 
 const mockFileTree = [
   { name: "SKILL.md", isDir: false, depth: 0, icon: "md" as const },
-  { name: "config", isDir: true, depth: 0, open: true },
-  { name: "schema.sql", isDir: false, depth: 1, icon: "file" as const },
-  { name: "templates", isDir: true, depth: 0, open: false },
+  { name: "templates", isDir: true, depth: 0, open: true },
+  { name: "周报模板.md", isDir: false, depth: 1, icon: "md" as const },
+  { name: "归档", isDir: true, depth: 0, open: false },
 ];
 
 function SkillsVisual() {
@@ -550,7 +567,7 @@ function SkillsVisual() {
         {/* Skills list panel */}
         <div className="w-[200px] shrink-0 border-r flex flex-col">
           <div className="flex items-center justify-between border-b px-3 py-2">
-            <span className="text-xs font-semibold">Skills</span>
+            <span className="text-xs font-semibold">技能</span>
             <button type="button" className="rounded p-0.5 text-muted-foreground hover:bg-accent transition-colors">
               <Sparkles className="h-3.5 w-3.5" />
             </button>
@@ -592,7 +609,7 @@ function SkillsVisual() {
             {/* File tree */}
             <div className="w-44 shrink-0 border-r">
               <div className="flex items-center justify-between border-b px-3 py-1.5">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Files</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">文件</span>
               </div>
               <div className="py-1">
                 {mockFileTree.map((f) => (
@@ -634,36 +651,40 @@ function SkillsVisual() {
                     <div className="rounded-md border bg-muted/30 p-3">
                       <div className="grid grid-cols-[80px_1fr] gap-y-1">
                         <span className="font-medium text-muted-foreground">name</span>
-                        <span>write-migration</span>
+                        <span>weekly-report</span>
                         <span className="font-medium text-muted-foreground">version</span>
                         <span>1.2.0</span>
                         <span className="font-medium text-muted-foreground">author</span>
-                        <span>Alex Rivera</span>
+                        <span>陈晓</span>
                       </div>
                     </div>
                     {/* Content */}
                     <div className="space-y-2 text-muted-foreground leading-relaxed">
-                      <p className="font-semibold text-foreground">Write Migration</p>
-                      <p>Generate a SQL migration file based on the requested schema changes. Validates against the current database state and generates both up and down migrations.</p>
-                      <p className="font-medium text-foreground">Steps</p>
+                      <p className="font-semibold text-foreground">生成周报</p>
+                      <p>根据本周已完成的任务和关键进展，自动汇总为结构化周报，并按项目与负责人分组。</p>
+                      <p className="font-medium text-foreground">步骤</p>
                       <ol className="list-decimal pl-4 space-y-0.5">
-                        <li>Analyze the current schema from migrations/</li>
-                        <li>Generate migration SQL with proper ordering</li>
-                        <li>Validate with sqlc compile</li>
-                        <li>Run tests against a fresh database</li>
+                        <li>拉取本周已完成与进行中的任务</li>
+                        <li>按项目与负责人归类</li>
+                        <li>提炼亮点与风险项</li>
+                        <li>套用周报模板生成文档</li>
                       </ol>
                     </div>
                   </div>
                 ) : (
-                  <pre className="text-xs font-mono text-muted-foreground">
-{`CREATE TABLE IF NOT EXISTS notifications (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES users(id),
-  issue_id UUID REFERENCES issues(id),
-  type TEXT NOT NULL,
-  read BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT now()
-);`}
+                  <pre className="text-xs font-mono text-muted-foreground whitespace-pre-wrap">
+{`# {{团队}} · {{周期}} 周报
+
+## 本周亮点
+- {{亮点 1}}
+- {{亮点 2}}
+
+## 进展（按项目）
+| 项目 | 负责人 | 状态 |
+| {{项目}} | {{负责人}} | {{状态}} |
+
+## 风险与下周计划
+- {{风险或计划}}`}
                   </pre>
                 )}
               </div>
@@ -680,16 +701,16 @@ function SkillsVisual() {
 /* ------------------------------------------------------------------ */
 
 const runtimeStatusConfig = {
-  idle: { label: "Idle", color: "text-muted-foreground", dot: "bg-muted-foreground" },
-  working: { label: "Working", color: "text-success", dot: "bg-success" },
-  error: { label: "Error", color: "text-destructive", dot: "bg-destructive" },
-  offline: { label: "Offline", color: "text-muted-foreground/50", dot: "bg-muted-foreground/40" },
+  idle: { label: "空闲", color: "text-muted-foreground", dot: "bg-muted-foreground" },
+  working: { label: "工作中", color: "text-success", dot: "bg-success" },
+  error: { label: "错误", color: "text-destructive", dot: "bg-destructive" },
+  offline: { label: "离线", color: "text-muted-foreground/50", dot: "bg-muted-foreground/40" },
 };
 
 const mockRuntimeList = [
-  { name: "MacBook Pro", mode: "local" as const, status: "online" as const, device: "arm64 / macOS 15.2", lastSeen: "Just now" },
-  { name: "Cloud (Anthropic)", mode: "cloud" as const, status: "online" as const, device: "api.anthropic.com", lastSeen: "Just now" },
-  { name: "Linux Server", mode: "local" as const, status: "offline" as const, device: "x86_64 / Ubuntu 24.04", lastSeen: "3h ago" },
+  { name: "MacBook Pro", mode: "local" as const, status: "online" as const, device: "arm64 / macOS 15.2", lastSeen: "刚刚" },
+  { name: "云端 (Anthropic)", mode: "cloud" as const, status: "online" as const, device: "api.anthropic.com", lastSeen: "刚刚" },
+  { name: "Linux 服务器", mode: "local" as const, status: "offline" as const, device: "x86_64 / Ubuntu 24.04", lastSeen: "3 小时前" },
 ];
 
 /* Mock usage data — deterministic seed values to avoid SSR/hydration mismatch */
@@ -814,7 +835,7 @@ function RuntimesVisual() {
         {/* Runtime list */}
         <div className="w-[200px] shrink-0 border-r flex flex-col">
           <div className="flex items-center justify-between border-b px-3 py-2">
-            <span className="text-xs font-semibold">Runtimes</span>
+            <span className="text-xs font-semibold">运行时</span>
           </div>
           <div className="flex-1 overflow-hidden">
             {mockRuntimeList.map((rt, i) => (
@@ -840,7 +861,7 @@ function RuntimesVisual() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className={cn("h-1.5 w-1.5 rounded-full", rt.status === "online" ? "bg-success" : "bg-muted-foreground/40")} />
-                    <span className="text-[10px] text-muted-foreground">{rt.status}</span>
+                    <span className="text-[10px] text-muted-foreground">{rt.status === "online" ? "在线" : "离线"}</span>
                   </div>
                 </div>
               </button>
@@ -862,7 +883,7 @@ function RuntimesVisual() {
             <span className="text-sm font-semibold">{mockRuntimeList[selectedRuntime]?.name}</span>
             <div className="flex items-center gap-1.5">
               <span className={cn("h-1.5 w-1.5 rounded-full", mockRuntimeList[selectedRuntime]?.status === "online" ? "bg-success" : "bg-muted-foreground/40")} />
-              <span className="text-xs text-muted-foreground">{mockRuntimeList[selectedRuntime]?.status}</span>
+              <span className="text-xs text-muted-foreground">{mockRuntimeList[selectedRuntime]?.status === "online" ? "在线" : "离线"}</span>
             </div>
             <span className="text-xs text-muted-foreground">{mockRuntimeList[selectedRuntime]?.device}</span>
           </div>
@@ -893,10 +914,10 @@ function RuntimesVisual() {
             {/* Token summary cards — same as real TokenCard */}
             <div className="grid grid-cols-4 gap-2">
               {[
-                { label: "Input", value: formatTokens(totals.input) },
-                { label: "Output", value: formatTokens(totals.output) },
-                { label: "Cache Read", value: formatTokens(totals.cacheRead) },
-                { label: "Cache Write", value: formatTokens(totals.cacheWrite) },
+                { label: "输入", value: formatTokens(totals.input) },
+                { label: "输出", value: formatTokens(totals.output) },
+                { label: "缓存读取", value: formatTokens(totals.cacheRead) },
+                { label: "缓存写入", value: formatTokens(totals.cacheWrite) },
               ].map((card) => (
                 <div key={card.label} className="rounded-lg border px-3 py-2">
                   <div className="text-[10px] text-muted-foreground">{card.label}</div>
@@ -909,10 +930,10 @@ function RuntimesVisual() {
             <div className="grid grid-cols-2 gap-3">
               {/* Activity Heatmap — mirrors real ActivityHeatmap */}
               <div className="rounded-lg border p-3">
-                <h4 className="text-[10px] font-medium text-muted-foreground mb-2">Activity</h4>
+                <h4 className="text-[10px] font-medium text-muted-foreground mb-2">动态</h4>
                 <div className="overflow-x-auto">
                   <svg width={svgWidth} height={svgHeight} className="block">
-                    {["", "Mon", "", "Wed", "", "Fri", ""].map((label, i) =>
+                    {["", "一", "", "三", "", "五", ""].map((label, i) =>
                       label ? (
                         <text key={i} x={0} y={12 + i * (CELL_SIZE + CELL_GAP) + CELL_SIZE - 2} className="fill-muted-foreground" fontSize={8}>
                           {label}
@@ -933,20 +954,20 @@ function RuntimesVisual() {
                   </svg>
                 </div>
                 <div className="mt-1.5 flex items-center justify-end gap-1 text-[9px] text-muted-foreground">
-                  <span>Less</span>
+                  <span>少</span>
                   {[0, 1, 2, 3, 4].map((level) => (
                     <div key={level} className="h-[8px] w-[8px] rounded-[2px]" style={{ backgroundColor: getHeatmapColor(level) }} />
                   ))}
-                  <span>More</span>
+                  <span>多</span>
                 </div>
               </div>
 
               {/* Daily Cost — SVG bar chart mirroring real DailyCostChart */}
               <div className="rounded-lg border p-3">
-                <h4 className="text-[10px] font-medium text-muted-foreground mb-2">Daily Cost</h4>
+                <h4 className="text-[10px] font-medium text-muted-foreground mb-2">每日成本</h4>
                 <DailyCostBars data={mockUsageData.slice(-14)} />
                 <div className="mt-1.5 flex justify-between text-[8px] text-muted-foreground">
-                  <span>Mar 18</span><span>Mar 25</span><span>Mar 31</span>
+                  <span>3月18</span><span>3月25</span><span>3月31</span>
                 </div>
               </div>
             </div>
@@ -960,7 +981,7 @@ function RuntimesVisual() {
 function buildFeatures(t: LandingDict) {
   const keys = ["teammates", "autonomous", "skills", "runtimes"] as const;
   const visuals = [TeammatesVisual, AutonomousVisual, SkillsVisual, RuntimesVisual];
-  const bgImages = [undefined, "/images/feature-bg-2.jpg", "/images/feature-bg-3.jpg", "/images/feature-bg-4.jpg"];
+  const bgImages = [undefined, "/images/feature-bg-2.png", "/images/feature-bg-3.png", "/images/feature-bg-4.png"];
 
   return keys.map((key, i) => ({
     ...t.features[key],
@@ -1060,7 +1081,7 @@ export function FeaturesSection() {
                   {feature.visual ? (
                     <div className="relative overflow-hidden rounded-sm">
                       <Image
-                        src={feature.bgImage ?? "/images/feature-bg.jpg"}
+                        src={feature.bgImage ?? "/images/feature-bg.png"}
                         alt=""
                         fill
                         className="object-cover object-center"

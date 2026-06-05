@@ -14,35 +14,35 @@ import type {
   AgentRuntime,
   RuntimeLocalSkillSummary,
   Skill,
-} from "@multica/core/types";
-import { useAuthStore } from "@multica/core/auth";
-import { useWorkspaceId } from "@multica/core/hooks";
+} from "@polaris/core/types";
+import { useAuthStore } from "@polaris/core/auth";
+import { useWorkspaceId } from "@polaris/core/hooks";
 import {
   runtimeListOptions,
   runtimeLocalSkillsKeys,
   runtimeLocalSkillsOptions,
   resolveRuntimeLocalSkillImport,
-} from "@multica/core/runtimes";
+} from "@polaris/core/runtimes";
 import {
   skillDetailOptions,
   workspaceKeys,
-} from "@multica/core/workspace/queries";
-import { Button } from "@multica/ui/components/ui/button";
-import { Badge } from "@multica/ui/components/ui/badge";
-import { Checkbox } from "@multica/ui/components/ui/checkbox";
-import { Input } from "@multica/ui/components/ui/input";
-import { Label } from "@multica/ui/components/ui/label";
-import { Progress } from "@multica/ui/components/ui/progress";
-import { Textarea } from "@multica/ui/components/ui/textarea";
+} from "@polaris/core/workspace/queries";
+import { Button } from "@polaris/ui/components/ui/button";
+import { Badge } from "@polaris/ui/components/ui/badge";
+import { Checkbox } from "@polaris/ui/components/ui/checkbox";
+import { Input } from "@polaris/ui/components/ui/input";
+import { Label } from "@polaris/ui/components/ui/label";
+import { Progress } from "@polaris/ui/components/ui/progress";
+import { Textarea } from "@polaris/ui/components/ui/textarea";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@multica/ui/components/ui/select";
-import { Skeleton } from "@multica/ui/components/ui/skeleton";
-import { useScrollFade } from "@multica/ui/hooks/use-scroll-fade";
+} from "@polaris/ui/components/ui/select";
+import { Skeleton } from "@polaris/ui/components/ui/skeleton";
+import { useScrollFade } from "@polaris/ui/hooks/use-scroll-fade";
 import { useT } from "../../i18n";
 import { isNameConflictError } from "../lib/utils";
 

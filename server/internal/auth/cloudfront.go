@@ -26,8 +26,8 @@ import (
 type CloudFrontSigner struct {
 	keyPairID    string
 	privateKey   *rsa.PrivateKey
-	domain       string // CDN domain, e.g. "static.multica.ai"
-	cookieDomain string // cookie scope, e.g. ".multica.ai"
+	domain       string // CDN domain, e.g. "static.polaris.app"
+	cookieDomain string // cookie scope, e.g. ".polaris.app"
 }
 
 // NewCloudFrontSignerFromEnv creates a signer from environment variables.
@@ -39,8 +39,8 @@ type CloudFrontSigner struct {
 //
 // Other required environment variables:
 //   - CLOUDFRONT_KEY_PAIR_ID
-//   - CLOUDFRONT_DOMAIN       (e.g. "static.multica.ai")
-//   - COOKIE_DOMAIN           (e.g. ".multica.ai")
+//   - CLOUDFRONT_DOMAIN       (e.g. "static.polaris.app")
+//   - COOKIE_DOMAIN           (e.g. ".polaris.app")
 func NewCloudFrontSignerFromEnv() *CloudFrontSigner {
 	keyPairID := os.Getenv("CLOUDFRONT_KEY_PAIR_ID")
 	if keyPairID == "" {

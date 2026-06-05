@@ -2,14 +2,14 @@
 
 import { useCallback, useState } from "react";
 import { Loader2, ScrollText } from "lucide-react";
-import { cn } from "@multica/ui/lib/utils";
+import { cn } from "@polaris/ui/lib/utils";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@multica/ui/components/ui/tooltip";
-import { api } from "@multica/core/api";
-import type { AgentTask } from "@multica/core/types/agent";
+} from "@polaris/ui/components/ui/tooltip";
+import { api } from "@polaris/core/api";
+import type { AgentTask } from "@polaris/core/types/agent";
 import { AgentTranscriptDialog } from "./agent-transcript-dialog";
 import { buildTimeline, type TimelineItem } from "./build-timeline";
 

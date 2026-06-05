@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
-	"github.com/multica-ai/multica/server/pkg/protocol"
+	"github.com/polaris/polaris/server/internal/util"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/pkg/protocol"
 )
 
 type RuntimeLocalSkillRequestStatus string

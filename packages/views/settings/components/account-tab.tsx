@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Camera, Loader2, Save } from "lucide-react";
-import { Input } from "@multica/ui/components/ui/input";
-import { Label } from "@multica/ui/components/ui/label";
-import { Button } from "@multica/ui/components/ui/button";
-import { Card, CardContent } from "@multica/ui/components/ui/card";
-import { Textarea } from "@multica/ui/components/ui/textarea";
+import { Input } from "@polaris/ui/components/ui/input";
+import { Label } from "@polaris/ui/components/ui/label";
+import { Button } from "@polaris/ui/components/ui/button";
+import { Card, CardContent } from "@polaris/ui/components/ui/card";
+import { Textarea } from "@polaris/ui/components/ui/textarea";
 import { toast } from "sonner";
-import { useAuthStore } from "@multica/core/auth";
-import { api } from "@multica/core/api";
-import { resolvePublicFileUrl } from "@multica/core/workspace/avatar-url";
-import { useFileUpload } from "@multica/core/hooks/use-file-upload";
+import { useAuthStore } from "@polaris/core/auth";
+import { api } from "@polaris/core/api";
+import { resolvePublicFileUrl } from "@polaris/core/workspace/avatar-url";
+import { useFileUpload } from "@polaris/core/hooks/use-file-upload";
 import { useT } from "../../i18n";
 
 // Mirror server/internal/handler/auth.go:MaxProfileDescriptionLen. Counted in

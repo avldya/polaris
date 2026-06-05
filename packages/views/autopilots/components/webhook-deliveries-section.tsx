@@ -18,24 +18,24 @@ import {
   autopilotDeliveriesOptions,
   autopilotDeliveryOptions,
   useReplayAutopilotDelivery,
-} from "@multica/core/autopilots";
-import { useWorkspaceId } from "@multica/core/hooks";
-import { Skeleton } from "@multica/ui/components/ui/skeleton";
-import { Button } from "@multica/ui/components/ui/button";
-import { Badge } from "@multica/ui/components/ui/badge";
+} from "@polaris/core/autopilots";
+import { useWorkspaceId } from "@polaris/core/hooks";
+import { Skeleton } from "@polaris/ui/components/ui/skeleton";
+import { Button } from "@polaris/ui/components/ui/button";
+import { Badge } from "@polaris/ui/components/ui/badge";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
-} from "@multica/ui/components/ui/dialog";
-import { cn } from "@multica/ui/lib/utils";
+} from "@polaris/ui/components/ui/dialog";
+import { cn } from "@polaris/ui/lib/utils";
 import { toast } from "sonner";
 import { useT } from "../../i18n";
 import type {
   WebhookDelivery,
   WebhookDeliveryStatus,
   WebhookSignatureStatus,
-} from "@multica/core/types";
+} from "@polaris/core/types";
 
 // --- Status visuals -------------------------------------------------------
 

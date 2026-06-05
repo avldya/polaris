@@ -8,17 +8,17 @@ import type {
   AgentRuntime,
   AgentTask,
   MemberWithUser,
-} from "@multica/core/types";
-import { useAuthStore } from "@multica/core/auth";
-import { useWorkspaceId } from "@multica/core/hooks";
+} from "@polaris/core/types";
+import { useAuthStore } from "@polaris/core/auth";
+import { useWorkspaceId } from "@polaris/core/hooks";
 import {
   agentListOptions,
   memberListOptions,
-} from "@multica/core/workspace/queries";
-import { latestCliVersionOptions } from "@multica/core/runtimes";
-import { agentTaskSnapshotOptions } from "@multica/core/agents";
-import { paths, useWorkspaceSlug } from "@multica/core/paths";
-import { DataTable } from "@multica/ui/components/ui/data-table";
+} from "@polaris/core/workspace/queries";
+import { latestCliVersionOptions } from "@polaris/core/runtimes";
+import { agentTaskSnapshotOptions } from "@polaris/core/agents";
+import { paths, useWorkspaceSlug } from "@polaris/core/paths";
+import { DataTable } from "@polaris/ui/components/ui/data-table";
 import { useNavigation } from "../../navigation";
 import { type RuntimeRow, createRuntimeColumns } from "./runtime-columns";
 import { useT } from "../../i18n";

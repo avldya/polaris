@@ -6,12 +6,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@multica/ui/components/ui/dropdown-menu";
-import { useModalStore } from "@multica/core/modals";
+} from "@polaris/ui/components/ui/dropdown-menu";
+import { useModalStore } from "@polaris/core/modals";
 import { useT } from "../i18n";
 
-const DOCS_URL = "https://multica.ai/docs";
-const CHANGELOG_URL = "https://multica.ai/changelog";
+const DOCS_URL = "https://polaris.app/docs";
+const CHANGELOG_URL = "https://polaris.app/changelog";
 
 export function HelpLauncher() {
   const { t } = useT("layout");

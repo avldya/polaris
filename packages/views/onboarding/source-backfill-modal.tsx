@@ -11,19 +11,19 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
-import { captureEvent } from "@multica/core/analytics";
-import { useAuthStore } from "@multica/core/auth";
+import { captureEvent } from "@polaris/core/analytics";
+import { useAuthStore } from "@polaris/core/auth";
 import {
   needsSourceBackfill,
   saveQuestionnaire,
   type QuestionnaireAnswers,
   type Source,
-} from "@multica/core/onboarding";
-import { Button } from "@multica/ui/components/ui/button";
+} from "@polaris/core/onboarding";
+import { Button } from "@polaris/ui/components/ui/button";
 import {
   Dialog,
   DialogContent,
-} from "@multica/ui/components/ui/dialog";
+} from "@polaris/ui/components/ui/dialog";
 import {
   GitHubIcon,
   GoogleIcon,

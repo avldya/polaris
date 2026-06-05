@@ -2,9 +2,9 @@ import {
   matchLocale,
   SUPPORTED_LOCALES,
   type SupportedLocale,
-} from "@multica/core/i18n";
+} from "@polaris/core/i18n";
 
-export const MULTICA_LOCALE_HEADER = "x-multica-locale";
+export const POLARIS_LOCALE_HEADER = "x-polaris-locale";
 
 export function isSupportedLocale(
   value: string | null,

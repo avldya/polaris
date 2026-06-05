@@ -4,27 +4,27 @@ import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Globe, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
-import { ApiError } from "@multica/core/api";
-import type { Agent, AgentRuntime, MemberWithUser } from "@multica/core/types";
+import { ApiError } from "@polaris/core/api";
+import type { Agent, AgentRuntime, MemberWithUser } from "@polaris/core/types";
 import {
   useDeleteRuntime,
   useArchiveAgentsAndDeleteRuntime,
-} from "@multica/core/runtimes/mutations";
+} from "@polaris/core/runtimes/mutations";
 import {
   agentListOptions,
   memberListOptions,
-} from "@multica/core/workspace/queries";
+} from "@polaris/core/workspace/queries";
 import {
   type AgentPresenceDetail,
   useWorkspacePresenceMap,
-} from "@multica/core/agents";
-import { useAuthStore } from "@multica/core/auth";
+} from "@polaris/core/agents";
+import { useAuthStore } from "@polaris/core/auth";
 import {
   AlertDialog,
   AlertDialogContent,
-} from "@multica/ui/components/ui/alert-dialog";
-import { Button } from "@multica/ui/components/ui/button";
-import { Checkbox } from "@multica/ui/components/ui/checkbox";
+} from "@polaris/ui/components/ui/alert-dialog";
+import { Button } from "@polaris/ui/components/ui/button";
+import { Checkbox } from "@polaris/ui/components/ui/checkbox";
 import { ActorAvatar } from "../../common/actor-avatar";
 import { availabilityConfig, workloadConfig } from "../../agents/presence";
 import { useT } from "../../i18n";

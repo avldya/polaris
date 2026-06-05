@@ -19,7 +19,7 @@ import (
 // `/callback/ws/endpoint` request. Note this is `open.feishu.cn`
 // (mainland) regardless of where the WS itself ends up — Lark returns
 // the wss URL in the response body. Operators on the international
-// tenant override via MULTICA_LARK_CALLBACK_BASE_URL to
+// tenant override via POLARIS_LARK_CALLBACK_BASE_URL to
 // `https://open.larksuite.com`.
 const defaultLarkCallbackBaseURL = "https://open.feishu.cn"
 
@@ -46,7 +46,7 @@ const defaultLarkCallbackBaseURL = "https://open.feishu.cn"
 // call returns a structured "app type not supported" error, this code
 // surfaces the code+msg directly so the Hub's backoff loop logs the
 // real reason instead of looping silently. The smoke test path is
-// `multica` -> register a PersonalAgent -> enable WS -> watch logs.
+// `polaris` -> register a PersonalAgent -> enable WS -> watch logs.
 type HTTPConnectionTokenFetcher struct {
 	cfg HTTPConnectionTokenConfig
 }
@@ -126,7 +126,7 @@ func (f *HTTPConnectionTokenFetcher) Endpoint(ctx context.Context, creds Install
 	req.Header.Set("Content-Type", "application/json; charset=utf-8")
 	// Locale header is sent verbatim by the SDK — Lark uses it for the
 	// error `msg` field (Chinese vs English). We pick zh because that's
-	// the audience Multica server logs are read by today; if i18n
+	// the audience Polaris server logs are read by today; if i18n
 	// matters later this becomes an env or a per-installation knob.
 	req.Header.Set("locale", "zh")
 	resp, err := f.cfg.HTTPClient.Do(req)

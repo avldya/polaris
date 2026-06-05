@@ -12,15 +12,15 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/multica-ai/multica/server/internal/analytics"
-	"github.com/multica-ai/multica/server/internal/daemonws"
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/handler"
-	"github.com/multica-ai/multica/server/internal/logger"
-	obsmetrics "github.com/multica-ai/multica/server/internal/metrics"
-	"github.com/multica-ai/multica/server/internal/realtime"
-	"github.com/multica-ai/multica/server/internal/service"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/analytics"
+	"github.com/polaris/polaris/server/internal/daemonws"
+	"github.com/polaris/polaris/server/internal/events"
+	"github.com/polaris/polaris/server/internal/handler"
+	"github.com/polaris/polaris/server/internal/logger"
+	obsmetrics "github.com/polaris/polaris/server/internal/metrics"
+	"github.com/polaris/polaris/server/internal/realtime"
+	"github.com/polaris/polaris/server/internal/service"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -42,7 +42,7 @@ func redisClientName(existing, suffix string) string {
 	if existing != "" {
 		return existing + ":" + suffix
 	}
-	return "multica-api:" + suffix
+	return "polaris-api:" + suffix
 }
 
 func closeRedisClient(label string, client *redis.Client) {
@@ -127,11 +127,11 @@ func main() {
 	if os.Getenv("RESEND_API_KEY") == "" && strings.TrimSpace(os.Getenv("SMTP_HOST")) == "" {
 		slog.Warn("no email backend configured (RESEND_API_KEY and SMTP_HOST both empty) — verification codes will be printed to the log instead of emailed.")
 	}
-	if os.Getenv("MULTICA_DEV_VERIFICATION_CODE") != "" {
+	if os.Getenv("POLARIS_DEV_VERIFICATION_CODE") != "" {
 		if strings.EqualFold(strings.TrimSpace(os.Getenv("APP_ENV")), "production") {
-			slog.Warn("MULTICA_DEV_VERIFICATION_CODE is set but ignored because APP_ENV=production.")
+			slog.Warn("POLARIS_DEV_VERIFICATION_CODE is set but ignored because APP_ENV=production.")
 		} else {
-			slog.Warn("MULTICA_DEV_VERIFICATION_CODE is enabled. Use it only for local development or private test instances.")
+			slog.Warn("POLARIS_DEV_VERIFICATION_CODE is enabled. Use it only for local development or private test instances.")
 		}
 	}
 
@@ -142,7 +142,7 @@ func main() {
 
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
-		dbURL = "postgres://multica:multica@localhost:5432/multica?sslmode=disable"
+		dbURL = "postgres://polaris:polaris@localhost:5432/polaris?sslmode=disable"
 	}
 
 	// Connect to database

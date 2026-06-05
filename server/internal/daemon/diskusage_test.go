@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multica-ai/multica/server/internal/daemon/execenv"
+	"github.com/polaris/polaris/server/internal/daemon/execenv"
 )
 
 func writeFile(t *testing.T, path string, size int) {

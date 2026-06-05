@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/service"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/events"
+	"github.com/polaris/polaris/server/internal/service"
+	"github.com/polaris/polaris/server/internal/util"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // TestQuickCreateCompletion_SubscribesRequester locks in the fix for the

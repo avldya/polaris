@@ -9,8 +9,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/service"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/service"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // InboundMessage is the normalized shape the WebSocket adapter hands
@@ -129,7 +129,7 @@ type DispatchResult struct {
 	IssueIdentifier string
 	// IssueTitle is the title the user supplied on /issue, echoed back
 	// in the confirmation message so the chat history reads naturally
-	// even when the Multica deep link is not reachable.
+	// even when the Polaris deep link is not reachable.
 	IssueTitle string
 }
 
@@ -440,7 +440,7 @@ func (d *Dispatcher) processClaimed(ctx context.Context, msg InboundMessage, ins
 	//    won't cascade-delete when individual group members churn);
 	//    for p2p, the sender is the one and only human in the chat
 	//    so we use them.
-	sessionCreator := binding.MulticaUserID
+	sessionCreator := binding.PolarisUserID
 	if msg.ChatType == ChatTypeGroup {
 		sessionCreator = inst.InstallerUserID
 	}
@@ -472,7 +472,7 @@ func (d *Dispatcher) processClaimed(ctx context.Context, msg InboundMessage, ins
 	//    duplicate drop. finalizeNone — the other holder owns the row.
 	appendRes, err := d.Chat.AppendUserMessage(ctx, AppendUserMessageParams{
 		ChatSessionID:  sessionID,
-		Sender:         binding.MulticaUserID,
+		Sender:         binding.PolarisUserID,
 		Body:           msg.Body,
 		CommandBody:    msg.CommandBody,
 		InstallationID: inst.ID,
@@ -512,7 +512,7 @@ func (d *Dispatcher) processClaimed(ctx context.Context, msg InboundMessage, ins
 	//    above; from here all error returns must signal finalizeNone
 	//    (or finalizeMark in the defensive fallback above).
 	if appendRes.IssueCommand != nil {
-		issueRes, err := d.createIssueFromCommand(ctx, inst, binding.MulticaUserID, sessionID, *appendRes.IssueCommand)
+		issueRes, err := d.createIssueFromCommand(ctx, inst, binding.PolarisUserID, sessionID, *appendRes.IssueCommand)
 		if err != nil {
 			return DispatchResult{}, postAppendFinalize, fmt.Errorf("create issue from command: %w", err)
 		}

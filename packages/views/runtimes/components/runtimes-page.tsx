@@ -10,23 +10,23 @@ import {
   Server,
 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuthStore } from "@multica/core/auth";
-import { useWorkspaceId } from "@multica/core/hooks";
-import { agentTaskSnapshotOptions } from "@multica/core/agents";
-import { runtimeListOptions, runtimeKeys } from "@multica/core/runtimes/queries";
-import { useUpdatableRuntimeIds } from "@multica/core/runtimes/hooks";
-import { useWSEvent } from "@multica/core/realtime";
-import { agentListOptions } from "@multica/core/workspace/queries";
-import { Button } from "@multica/ui/components/ui/button";
-import { Input } from "@multica/ui/components/ui/input";
+import { useAuthStore } from "@polaris/core/auth";
+import { useWorkspaceId } from "@polaris/core/hooks";
+import { agentTaskSnapshotOptions } from "@polaris/core/agents";
+import { runtimeListOptions, runtimeKeys } from "@polaris/core/runtimes/queries";
+import { useUpdatableRuntimeIds } from "@polaris/core/runtimes/hooks";
+import { useWSEvent } from "@polaris/core/realtime";
+import { agentListOptions } from "@polaris/core/workspace/queries";
+import { Button } from "@polaris/ui/components/ui/button";
+import { Input } from "@polaris/ui/components/ui/input";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@multica/ui/components/ui/resizable";
-import { Skeleton } from "@multica/ui/components/ui/skeleton";
-import { useIsMobile } from "@multica/ui/hooks/use-mobile";
-import { cn } from "@multica/ui/lib/utils";
+} from "@polaris/ui/components/ui/resizable";
+import { Skeleton } from "@polaris/ui/components/ui/skeleton";
+import { useIsMobile } from "@polaris/ui/hooks/use-mobile";
+import { cn } from "@polaris/ui/lib/utils";
 import { PageHeader } from "../../layout/page-header";
 import { ConnectRemoteDialog } from "./connect-remote-dialog";
 import { CloudRuntimeDialog } from "./cloud-runtime-dialog";
@@ -110,7 +110,7 @@ export function RuntimesPage({
   const [showConnectDialog, setShowConnectDialog] = useState(false);
   const [showCloudRuntimeDialog, setShowCloudRuntimeDialog] = useState(false);
   const { defaultLayout, onLayoutChanged } = useDefaultLayout({
-    id: "multica_runtimes_layout",
+    id: "polaris_runtimes_layout",
   });
   const isMobile = useIsMobile();
 

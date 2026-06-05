@@ -11,13 +11,13 @@ import {
 import type { QueryClient } from "@tanstack/react-query";
 import type { SuggestionOptions } from "@tiptap/suggestion";
 import { PluginKey } from "@tiptap/pm/state";
-import { useAuthStore } from "@multica/core/auth";
-import { useChatStore } from "@multica/core/chat";
-import { getCurrentWsId } from "@multica/core/platform";
-import { canAssignAgentToIssue } from "@multica/core/permissions";
-import { isImeComposing } from "@multica/core/utils";
-import { workspaceKeys } from "@multica/core/workspace/queries";
-import type { Agent, MemberWithUser } from "@multica/core/types";
+import { useAuthStore } from "@polaris/core/auth";
+import { useChatStore } from "@polaris/core/chat";
+import { getCurrentWsId } from "@polaris/core/platform";
+import { canAssignAgentToIssue } from "@polaris/core/permissions";
+import { isImeComposing } from "@polaris/core/utils";
+import { workspaceKeys } from "@polaris/core/workspace/queries";
+import type { Agent, MemberWithUser } from "@polaris/core/types";
 import { useT } from "../../i18n";
 import { createSuggestionPopupRender } from "./suggestion-popup";
 

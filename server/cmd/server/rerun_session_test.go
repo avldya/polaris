@@ -6,11 +6,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/realtime"
-	"github.com/multica-ai/multica/server/internal/service"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/events"
+	"github.com/polaris/polaris/server/internal/realtime"
+	"github.com/polaris/polaris/server/internal/service"
+	"github.com/polaris/polaris/server/internal/util"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // setupRerunTestFixture creates an issue assigned to the integration test

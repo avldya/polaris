@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { NewWorkspacePage } from "@multica/views/workspace/new-workspace-page";
-import { InvitePage } from "@multica/views/invite";
-import { InvitationsPage } from "@multica/views/invitations";
-import { OnboardingFlow } from "@multica/views/onboarding";
-import { useNavigation } from "@multica/views/navigation";
-import { paths } from "@multica/core/paths";
-import { workspaceListOptions } from "@multica/core/workspace/queries";
+import { NewWorkspacePage } from "@polaris/views/workspace/new-workspace-page";
+import { InvitePage } from "@polaris/views/invite";
+import { InvitationsPage } from "@polaris/views/invitations";
+import { OnboardingFlow } from "@polaris/views/onboarding";
+import { useNavigation } from "@polaris/views/navigation";
+import { paths } from "@polaris/core/paths";
+import { workspaceListOptions } from "@polaris/core/workspace/queries";
 import { useWindowOverlayStore } from "@/stores/window-overlay-store";
 
 /**

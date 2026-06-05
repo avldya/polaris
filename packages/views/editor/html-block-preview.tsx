@@ -24,11 +24,11 @@ import {
   Eye,
   Maximize2,
 } from "lucide-react";
-import { cn } from "@multica/ui/lib/utils";
+import { cn } from "@polaris/ui/lib/utils";
 import {
   Dialog,
   DialogContent,
-} from "@multica/ui/components/ui/dialog";
+} from "@polaris/ui/components/ui/dialog";
 import { useT } from "../i18n";
 import { CodeBlockStatic } from "./code-block-static";
 import { HtmlPreviewBody } from "./html-preview-body";

@@ -6,12 +6,12 @@ import "time"
 // installations of the same app produce different open_ids for the
 // same human user; cross-installation identity merging would need
 // union_id (Phase 2). Typed alias instead of plain string so callers
-// can't accidentally pass a Multica user UUID where a Lark open_id is
+// can't accidentally pass a Polaris user UUID where a Lark open_id is
 // expected.
 type OpenID string
 
 // ChatID identifies a Lark conversation (p2p or group). One ChatID maps
-// to one Multica chat_session via lark_chat_session_binding.
+// to one Polaris chat_session via lark_chat_session_binding.
 type ChatID string
 
 // ChatType discriminates p2p (single-user DM with the Bot) from group
@@ -50,7 +50,7 @@ const (
 	// binding card; the message itself is not stored.
 	DropReasonUnboundUser DropReason = "unbound_user"
 
-	// DropReasonNonWorkspaceMember — the sender resolved to a Multica
+	// DropReasonNonWorkspaceMember — the sender resolved to a Polaris
 	// user, but that user is not a member of this installation's
 	// workspace. The Bot replies with a "not in this workspace" notice;
 	// the message itself is not stored.

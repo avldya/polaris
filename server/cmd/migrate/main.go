@@ -7,8 +7,8 @@ import (
 	"os"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/multica-ai/multica/server/internal/logger"
-	"github.com/multica-ai/multica/server/internal/migrations"
+	"github.com/polaris/polaris/server/internal/logger"
+	"github.com/polaris/polaris/server/internal/migrations"
 )
 
 // migrationAdvisoryLockKey is the int64 identifier used with Postgres
@@ -16,7 +16,7 @@ import (
 // runners (multi-replica backend Deployment, scale-up, or a manual
 // `migrate up` overlapping with pod startup). The exact value is
 // arbitrary — it just needs to be stable across every process that runs
-// migrations against the same database. See GitHub multica-ai/multica#3647.
+// migrations against the same database. See GitHub polaris/polaris#3647.
 const migrationAdvisoryLockKey int64 = 7244554146635925501
 
 func main() {
@@ -35,7 +35,7 @@ func main() {
 
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
-		dbURL = "postgres://multica:multica@localhost:5432/multica?sslmode=disable"
+		dbURL = "postgres://polaris:polaris@localhost:5432/polaris?sslmode=disable"
 	}
 
 	ctx := context.Background()
@@ -59,7 +59,7 @@ func main() {
 	// a no-op. We use the blocking pg_advisory_lock (not pg_try_*) so a
 	// late-arriving pod queues behind the current runner instead of
 	// crash-looping; once it acquires the lock the EXISTS checks below
-	// turn into a no-op skip. See GitHub multica-ai/multica#3647.
+	// turn into a no-op skip. See GitHub polaris/polaris#3647.
 	//
 	// We deliberately do NOT wrap the loop in a single transaction: the
 	// repo already ships migrations using CREATE INDEX CONCURRENTLY,

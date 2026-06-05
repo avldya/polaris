@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "@multica/core/i18n";
+import type { SupportedLocale } from "@polaris/core/i18n";
 export { docsHrefForLocale } from "@/lib/docs-href";
 
 export type Locale = SupportedLocale;
@@ -94,7 +94,6 @@ export type LandingDict = {
     cta: string;
     groups: {
       product: FooterGroup;
-      resources: FooterGroup;
       company: FooterGroup;
     };
     copyright: string;

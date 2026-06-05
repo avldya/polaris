@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // pgSQLStateUniqueViolation is the Postgres SQLSTATE for unique
@@ -53,7 +53,7 @@ type TxStarter interface {
 //
 //   - EnsureChatSession only creates / looks up rows; identity must
 //     already be resolved by the caller (the sender argument is a
-//     trusted Multica user UUID).
+//     trusted Polaris user UUID).
 //
 //   - AppendUserMessage runs message-write + session-touch in a single
 //     transaction so a session that has received a message has its

@@ -3,17 +3,17 @@
 import { useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { Issue, UpdateIssueRequest } from "@multica/core/types";
-import { useAuthStore } from "@multica/core/auth";
-import { useWorkspaceId } from "@multica/core/hooks";
-import { useWorkspacePaths } from "@multica/core/paths";
-import { useModalStore } from "@multica/core/modals";
-import { useUpdateIssue } from "@multica/core/issues/mutations";
-import { pinListOptions, useCreatePin, useDeletePin } from "@multica/core/pins";
+import type { Issue, UpdateIssueRequest } from "@polaris/core/types";
+import { useAuthStore } from "@polaris/core/auth";
+import { useWorkspaceId } from "@polaris/core/hooks";
+import { useWorkspacePaths } from "@polaris/core/paths";
+import { useModalStore } from "@polaris/core/modals";
+import { useUpdateIssue } from "@polaris/core/issues/mutations";
+import { pinListOptions, useCreatePin, useDeletePin } from "@polaris/core/pins";
 import { useNavigation } from "../../navigation";
 import { useT } from "../../i18n";
 
-const BACKLOG_HINT_LS_KEY = "multica:backlog-agent-hint-dismissed";
+const BACKLOG_HINT_LS_KEY = "polaris:backlog-agent-hint-dismissed";
 
 export interface UseIssueActionsResult {
   isPinned: boolean;

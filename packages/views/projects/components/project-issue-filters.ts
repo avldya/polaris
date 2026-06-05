@@ -1,4 +1,4 @@
-import type { IssueAssigneeGroup } from "@multica/core/types";
+import type { IssueAssigneeGroup } from "@polaris/core/types";
 
 export function filterRunningAssigneeGroups(
   groups: IssueAssigneeGroup[] | undefined,

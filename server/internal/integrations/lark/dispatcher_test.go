@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/service"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/polaris/polaris/server/internal/service"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 // fakeDedupRow is the test-side model of a lark_inbound_message_dedup
@@ -320,7 +320,7 @@ func boundUser() db.LarkUserBinding {
 	return db.LarkUserBinding{
 		ID:             validUUID(0x44),
 		WorkspaceID:    validUUID(0x22),
-		MulticaUserID:  validUUID(0x55),
+		PolarisUserID:  validUUID(0x55),
 		InstallationID: validUUID(0x11),
 		LarkOpenID:     "ou_user_a",
 	}
@@ -456,7 +456,7 @@ func TestDispatcher_PlainMessageEnqueuesTask(t *testing.T) {
 	}
 	// For p2p the session creator should be the bound user, not the
 	// installer — verifies the chat-type branch in Handle.
-	if chat.lastEnsureParams.Sender != queries.userBinding.MulticaUserID {
+	if chat.lastEnsureParams.Sender != queries.userBinding.PolarisUserID {
 		t.Fatalf("p2p session creator should be sender; got %+v", chat.lastEnsureParams.Sender)
 	}
 }
@@ -568,7 +568,7 @@ func TestDispatcher_DedupBeforeGroupFilter(t *testing.T) {
 }
 
 // TestDispatcher_DedupIsScopedPerInstallation pins MUL-2671's multi-bot
-// invariant: in a Lark group with TWO Multica bots installed, the
+// invariant: in a Lark group with TWO Polaris bots installed, the
 // same Lark message_id arrives at both WS supervisors and each one
 // MUST be free to claim, evaluate AddressedToBot independently, and
 // either ingest or drop. Before the (installation_id, message_id)

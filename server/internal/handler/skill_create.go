@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	skillpkg "github.com/multica-ai/multica/server/internal/skill"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	skillpkg "github.com/polaris/polaris/server/internal/skill"
+	db "github.com/polaris/polaris/server/pkg/db/generated"
 )
 
 type skillCreateInput struct {

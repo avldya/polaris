@@ -1,18 +1,18 @@
 {
-  "name": "@multica/desktop",
-  "productName": "Multica",
+  "name": "@polaris/desktop",
+  "productName": "Polaris",
   "version": "0.1.0",
   "private": true,
-  "description": "Multica Desktop — native desktop client for the Multica platform.",
-  "homepage": "https://multica.ai",
+  "description": "Polaris Desktop — native desktop client for the Polaris platform.",
+  "homepage": "https://polaris.ai",
   "repository": {
     "type": "git",
-    "url": "https://github.com/multica-ai/multica.git",
+    "url": "https://github.com/polaris/polaris.git",
     "directory": "apps/desktop"
   },
   "author": {
-    "name": "Multica",
-    "email": "support@multica.ai"
+    "name": "Polaris",
+    "email": "support@polaris.ai"
   },
   "license": "UNLICENSED",
   "main": "./out/main/index.js",
@@ -42,9 +42,9 @@
     "@fontsource-variable/inter": "^5.2.5",
     "@fontsource-variable/source-serif-4": "^5.2.9",
     "@fontsource/geist-mono": "^5.2.7",
-    "@multica/core": "workspace:*",
-    "@multica/ui": "workspace:*",
-    "@multica/views": "workspace:*",
+    "@polaris/core": "workspace:*",
+    "@polaris/ui": "workspace:*",
+    "@polaris/views": "workspace:*",
     "@tanstack/react-query": "catalog:",
     "electron-updater": "^6.8.3",
     "fix-path": "^5.0.0",
@@ -59,8 +59,8 @@
   },
   "devDependencies": {
     "@electron-toolkit/tsconfig": "^2.0.0",
-    "@multica/eslint-config": "workspace:*",
-    "@multica/tsconfig": "workspace:*",
+    "@polaris/eslint-config": "workspace:*",
+    "@polaris/tsconfig": "workspace:*",
     "@tailwindcss/vite": "^4",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",

@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { captureEvent } from "@multica/core/analytics";
-import { setCurrentWorkspace } from "@multica/core/platform";
-import { useAuthStore } from "@multica/core/auth";
+import { captureEvent } from "@polaris/core/analytics";
+import { setCurrentWorkspace } from "@polaris/core/platform";
+import { useAuthStore } from "@polaris/core/auth";
 import {
   completeOnboarding,
   ONBOARDING_STEP_ORDER,
@@ -13,9 +13,9 @@ import {
   useWelcomeStore,
   type OnboardingStep,
   type QuestionnaireAnswers,
-} from "@multica/core/onboarding";
-import { workspaceListOptions } from "@multica/core/workspace/queries";
-import type { AgentRuntime, Workspace } from "@multica/core/types";
+} from "@polaris/core/onboarding";
+import { workspaceListOptions } from "@polaris/core/workspace/queries";
+import type { AgentRuntime, Workspace } from "@polaris/core/types";
 import { StepWelcome } from "./steps/step-welcome";
 import { StepSource } from "./steps/step-source";
 import { StepRole } from "./steps/step-role";
@@ -96,7 +96,7 @@ function mergeQuestionnaire(
  *     the install-runtime / create-agent guide issues on landing.
  *   - Runtime-connected (runtime picked on Step 3): completeOnboarding
  *     marks onboarded; we push a {choice:"runtime", runtimeId} welcome
- *     signal and navigate. The welcome hook creates the Multica Helper
+ *     signal and navigate. The welcome hook creates the Polaris Helper
  *     agent on the picked runtime and shows the starter-card Modal.
  *
  * V3 contract: this file never touches createAgent / createIssue. The

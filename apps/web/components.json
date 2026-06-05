@@ -13,11 +13,11 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@multica/ui/components",
-    "utils": "@multica/ui/lib/utils",
-    "ui": "@multica/ui/components/ui",
-    "lib": "@multica/ui/lib",
-    "hooks": "@multica/ui/hooks"
+    "components": "@polaris/ui/components",
+    "utils": "@polaris/ui/lib/utils",
+    "ui": "@polaris/ui/components/ui",
+    "lib": "@polaris/ui/lib",
+    "hooks": "@polaris/ui/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

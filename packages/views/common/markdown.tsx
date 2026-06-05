@@ -5,10 +5,10 @@ import {
   Markdown as MarkdownBase,
   type MarkdownProps as MarkdownBaseProps,
   type RenderMode,
-} from "@multica/ui/markdown";
-import { useConfigStore } from "@multica/core/config";
-import type { Attachment as AttachmentRecord } from "@multica/core/types";
-import { useWorkspacePaths } from "@multica/core/paths";
+} from "@polaris/ui/markdown";
+import { useConfigStore } from "@polaris/core/config";
+import type { Attachment as AttachmentRecord } from "@polaris/core/types";
+import { useWorkspacePaths } from "@polaris/core/paths";
 import { IssueMentionCard } from "../issues/components/issue-mention-card";
 import { ProjectChip } from "../projects/components/project-chip";
 import { AppLink } from "../navigation";

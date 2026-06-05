@@ -1,9 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { MemberRole, SkillSummary } from "@multica/core/types";
-import { useAuthStore } from "@multica/core/auth";
-import { memberListOptions } from "@multica/core/workspace/queries";
+import type { MemberRole, SkillSummary } from "@polaris/core/types";
+import { useAuthStore } from "@polaris/core/auth";
+import { memberListOptions } from "@polaris/core/workspace/queries";
 
 /**
  * Whether the current user may edit/delete the given skill.

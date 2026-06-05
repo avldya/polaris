@@ -7,22 +7,22 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@multica/ui/components/ui/dialog";
-import { Button } from "@multica/ui/components/ui/button";
-import { FileUploadButton } from "@multica/ui/components/common/file-upload-button";
+} from "@polaris/ui/components/ui/dialog";
+import { Button } from "@polaris/ui/components/ui/button";
+import { FileUploadButton } from "@polaris/ui/components/common/file-upload-button";
 import {
   ContentEditor,
   type ContentEditorRef,
   useFileDropZone,
   FileDropOverlay,
 } from "../editor";
-import { useCreateFeedback, useFeedbackDraftStore } from "@multica/core/feedback";
-import { useCurrentWorkspace } from "@multica/core/paths";
-import { useFileUpload } from "@multica/core/hooks/use-file-upload";
-import { api } from "@multica/core/api";
-import { captureFeedbackOpened } from "@multica/core/analytics";
+import { useCreateFeedback, useFeedbackDraftStore } from "@polaris/core/feedback";
+import { useCurrentWorkspace } from "@polaris/core/paths";
+import { useFileUpload } from "@polaris/core/hooks/use-file-upload";
+import { api } from "@polaris/core/api";
+import { captureFeedbackOpened } from "@polaris/core/analytics";
 import { useT } from "../i18n";
-import { formatShortcut, modKey, enterKey } from "@multica/core/platform";
+import { formatShortcut, modKey, enterKey } from "@polaris/core/platform";
 
 const MAX_MESSAGE_LEN = 10000;
 
@@ -117,17 +117,6 @@ export function FeedbackModal({
       <DialogContent className="sm:max-w-2xl !h-[28rem] p-0 gap-0 flex flex-col overflow-hidden">
         <DialogHeader className="px-5 pt-4 pb-2 shrink-0">
           <DialogTitle>{t(($) => $.feedback.title)}</DialogTitle>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t(($) => $.feedback.github_hint_prefix)}
-            <a
-              href="https://github.com/multica-ai/multica/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand"
-            >
-              {t(($) => $.feedback.github_hint_link)}
-            </a>
-          </p>
         </DialogHeader>
 
         <div className="flex-1 min-h-0 px-5 pb-3">

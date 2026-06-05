@@ -2,10 +2,10 @@
 
 import { type ReactNode, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Button } from "@multica/ui/components/ui/button";
-import { useScrollFade } from "@multica/ui/hooks/use-scroll-fade";
-import type { OnboardingStep } from "@multica/core/onboarding";
-import { DragStrip } from "@multica/views/platform";
+import { Button } from "@polaris/ui/components/ui/button";
+import { useScrollFade } from "@polaris/ui/hooks/use-scroll-fade";
+import type { OnboardingStep } from "@polaris/core/onboarding";
+import { DragStrip } from "@polaris/views/platform";
 import { StepHeader } from "../components/step-header";
 import {
   IconOptionCard,

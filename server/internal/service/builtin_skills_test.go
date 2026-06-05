@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/multica-ai/multica/server/internal/util"
+	"github.com/polaris/polaris/server/internal/util"
 )
 
 // Built-in skills are the platform's standard "template" skills. These evals
@@ -38,10 +38,10 @@ func TestBuiltinSkillsConformToTemplate(t *testing.T) {
 
 	for _, skill := range skills {
 		t.Run(skill.Name, func(t *testing.T) {
-			// The multica- prefix keeps the on-disk slug from colliding with a
+			// The polaris- prefix keeps the on-disk slug from colliding with a
 			// user-authored workspace skill.
-			if !strings.HasPrefix(skill.Name, "multica-") {
-				t.Errorf("skill name %q must carry the multica- prefix", skill.Name)
+			if !strings.HasPrefix(skill.Name, "polaris-") {
+				t.Errorf("skill name %q must carry the polaris- prefix", skill.Name)
 			}
 
 			fm, body, ok := splitFrontmatter(skill.Content)
@@ -75,10 +75,10 @@ func TestBuiltinSkillsConformToTemplate(t *testing.T) {
 
 // TestMentioningSkillFollowsContractFrontmatter locks the reference template:
 // the mentioning skill is a context-triggered platform-contract skill, so it
-// must declare user-invocable:false and fence itself to the multica CLI. New
+// must declare user-invocable:false and fence itself to the polaris CLI. New
 // contract skills should copy this shape.
 func TestMentioningSkillFollowsContractFrontmatter(t *testing.T) {
-	skill, ok := findSkill(t, "multica-mentioning")
+	skill, ok := findSkill(t, "polaris-mentioning")
 	if !ok {
 		return
 	}
@@ -87,8 +87,8 @@ func TestMentioningSkillFollowsContractFrontmatter(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false (a platform-contract skill triggers from context, not a slash command)", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); got != "Bash(multica *)" {
-		t.Errorf("allowed-tools = %q, want Bash(multica *) (fence the skill to the CLI it teaches)", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); got != "Bash(polaris *)" {
+		t.Errorf("allowed-tools = %q, want Bash(polaris *) (fence the skill to the CLI it teaches)", got)
 	}
 }
 
@@ -157,7 +157,7 @@ func TestMentioningSkillTeachesTheParserContract(t *testing.T) {
 }
 
 func TestWorkingOnIssuesSkillCoversIssueLoopContracts(t *testing.T) {
-	skill, ok := findSkill(t, "multica-working-on-issues")
+	skill, ok := findSkill(t, "polaris-working-on-issues")
 	if !ok {
 		return
 	}
@@ -166,17 +166,17 @@ func TestWorkingOnIssuesSkillCoversIssueLoopContracts(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false (issue workflow guidance triggers from context)", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	// Contract anchors only — exact file:line citations live in the skill's
 	// references/source-map.md, not here, so a downstream main merge that
 	// shifts a line cannot rot this test into pinning a stale lie.
 	mustContain := []string{
-		"multica issue pull-requests <issue-id> --output json",
+		"polaris issue pull-requests <issue-id> --output json",
 		"Default for code-changing issue work",
-		"open or update a PR before posting the final Multica issue comment",
+		"open or update a PR before posting the final Polaris issue comment",
 		"This is a default, not",
 		"Use a routable issue key in the PR title, body, or branch",
 		"include the PR URL when a PR exists",
@@ -193,10 +193,10 @@ func TestWorkingOnIssuesSkillCoversIssueLoopContracts(t *testing.T) {
 
 	mustNotContain := []string{
 		"Start from the trigger, not from memory",
-		"multica issue get <issue-id> --output json",
-		"multica issue metadata list <issue-id> --output json",
-		"multica issue comment list <issue-id> --thread <trigger-comment-id>",
-		"multica issue comment add <issue-id> --parent <trigger-comment-id>",
+		"polaris issue get <issue-id> --output json",
+		"polaris issue metadata list <issue-id> --output json",
+		"polaris issue comment list <issue-id> --thread <trigger-comment-id>",
+		"polaris issue comment add <issue-id> --parent <trigger-comment-id>",
 	}
 	for _, forbidden := range mustNotContain {
 		if strings.Contains(body, forbidden) {
@@ -210,7 +210,7 @@ func TestWorkingOnIssuesSkillCoversIssueLoopContracts(t *testing.T) {
 }
 
 func TestSkillImportingSkillCoversWorkspaceImportContracts(t *testing.T) {
-	skill, ok := findSkill(t, "multica-skill-importing")
+	skill, ok := findSkill(t, "polaris-skill-importing")
 	if !ok {
 		return
 	}
@@ -219,12 +219,12 @@ func TestSkillImportingSkillCoversWorkspaceImportContracts(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false (skill import guidance triggers from context)", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
-		"multica skill import --url <url> --output json",
+		"polaris skill import --url <url> --output json",
 		"/api/skills/import",
 		"clawhub.ai",
 		"skills.sh",
@@ -235,10 +235,10 @@ func TestSkillImportingSkillCoversWorkspaceImportContracts(t *testing.T) {
 		"id",
 		"name",
 		"legacy",
-		"multica skill list --output json",
+		"polaris skill list --output json",
 		"npx skills add",
-		"multica agent skills add <agent-id> --skill-ids <skill-id> --output json",
-		"multica agent skills list <agent-id> --output json",
+		"polaris agent skills add <agent-id> --skill-ids <skill-id> --output json",
+		"polaris agent skills list <agent-id> --output json",
 		"replace-all",
 		"`set` is the replacement path",
 		"references/skill-importing-source-map.md",
@@ -250,7 +250,7 @@ func TestSkillImportingSkillCoversWorkspaceImportContracts(t *testing.T) {
 	}
 
 	mustNotContain := []string{
-		"multica agent skills set <agent-id> --skill-ids <skill-id>",
+		"polaris agent skills set <agent-id> --skill-ids <skill-id>",
 		"merge the new skill id with the existing ids",
 	}
 	for _, forbidden := range mustNotContain {
@@ -265,7 +265,7 @@ func TestSkillImportingSkillCoversWorkspaceImportContracts(t *testing.T) {
 }
 
 func TestCreatingAgentsSkillCoversAgentCreationContracts(t *testing.T) {
-	skill, ok := findSkill(t, "multica-creating-agents")
+	skill, ok := findSkill(t, "polaris-creating-agents")
 	if !ok {
 		return
 	}
@@ -274,22 +274,22 @@ func TestCreatingAgentsSkillCoversAgentCreationContracts(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false (agent creation guidance triggers from context)", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
 		"not a parameter manual",
 		"`description` is a catalog summary",
 		"`instructions` is the runtime behavior contract",
-		"multica agent create --name <name> --runtime-id <runtime-id>",
+		"polaris agent create --name <name> --runtime-id <runtime-id>",
 		"`model` is a first-class persisted column",
 		"custom_env",
 		"--custom-env-stdin",
 		"--custom-env-file",
-		"multica agent skills add <agent-id> --skill-ids <skill-id> --output json",
-		"multica agent skills list <agent-id> --output json",
-		"multica agent get <agent-id> --output json",
+		"polaris agent skills add <agent-id> --skill-ids <skill-id> --output json",
+		"polaris agent skills list <agent-id> --output json",
+		"polaris agent get <agent-id> --output json",
 		"255",
 		"references/creating-agents-source-map.md",
 	}
@@ -323,7 +323,7 @@ func TestCreatingAgentsSkillCoversAgentCreationContracts(t *testing.T) {
 }
 
 func TestSquadsSkillCoversLeaderRoutingContract(t *testing.T) {
-	skill, ok := findSkill(t, "multica-squads")
+	skill, ok := findSkill(t, "polaris-squads")
 	if !ok {
 		return
 	}
@@ -332,15 +332,15 @@ func TestSquadsSkillCoversLeaderRoutingContract(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false (squad guidance triggers from context)", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
 		"A squad is not an agent",
 		"squad's `leader_id` agent",
 		"squad members are not automatically fanned out",
-		"multica squad member set-role",
+		"polaris squad member set-role",
 		"mention://squad/<squad-id>",
 		"recording squad activity",
 		"references/squad-source-map.md",
@@ -357,7 +357,7 @@ func TestSquadsSkillCoversLeaderRoutingContract(t *testing.T) {
 }
 
 func TestAutopilotsSkillCoversDispatchAndSideEffects(t *testing.T) {
-	skill, ok := findSkill(t, "multica-autopilots")
+	skill, ok := findSkill(t, "polaris-autopilots")
 	if !ok {
 		return
 	}
@@ -366,16 +366,16 @@ func TestAutopilotsSkillCoversDispatchAndSideEffects(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
 		"An autopilot is not an agent",
 		"create_issue",
 		"run_only",
-		"multica autopilot trigger-add <autopilot-id> --kind schedule",
-		"multica autopilot trigger <autopilot-id> --output json",
+		"polaris autopilot trigger-add <autopilot-id> --kind schedule",
+		"polaris autopilot trigger <autopilot-id> --output json",
 		"Do not run `trigger`",
 		"webhook tokens",
 		"{{date}}",
@@ -393,7 +393,7 @@ func TestAutopilotsSkillCoversDispatchAndSideEffects(t *testing.T) {
 }
 
 func TestRuntimesAndReposSkillCoversClaimAndCheckoutChain(t *testing.T) {
-	skill, ok := findSkill(t, "multica-runtimes-and-repos")
+	skill, ok := findSkill(t, "polaris-runtimes-and-repos")
 	if !ok {
 		return
 	}
@@ -402,16 +402,16 @@ func TestRuntimesAndReposSkillCoversClaimAndCheckoutChain(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
 		"agent_task_queue",
 		"daemon polls/claims the task",
-		"multica runtime list --output json",
-		"multica repo checkout <url>",
-		"MULTICA_DAEMON_PORT",
+		"polaris runtime list --output json",
+		"polaris repo checkout <url>",
+		"POLARIS_DAEMON_PORT",
 		"github_repo",
 		"local_directory",
 		"Runtime and repo commands affect active agent execution",
@@ -428,7 +428,7 @@ func TestRuntimesAndReposSkillCoversClaimAndCheckoutChain(t *testing.T) {
 }
 
 func TestProjectsAndResourcesSkillCoversDurableContext(t *testing.T) {
-	skill, ok := findSkill(t, "multica-projects-and-resources")
+	skill, ok := findSkill(t, "polaris-projects-and-resources")
 	if !ok {
 		return
 	}
@@ -437,16 +437,16 @@ func TestProjectsAndResourcesSkillCoversDurableContext(t *testing.T) {
 	if got := strings.TrimSpace(fm["user-invocable"]); got != "false" {
 		t.Errorf("user-invocable = %q, want false", got)
 	}
-	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(multica *)") {
-		t.Errorf("allowed-tools = %q, want access to the Multica CLI", got)
+	if got := strings.TrimSpace(fm["allowed-tools"]); !strings.Contains(got, "Bash(polaris *)") {
+		t.Errorf("allowed-tools = %q, want access to the Polaris CLI", got)
 	}
 
 	mustContain := []string{
 		"Projects are durable context containers",
-		".multica/project/resources.json",
-		"multica project resource list <project-id> --output json",
-		"multica project resource add <project-id> --type github_repo --url <github-url> --output json",
-		"multica project resource add <project-id> --type local_directory",
+		".polaris/project/resources.json",
+		"polaris project resource list <project-id> --output json",
+		"polaris project resource add <project-id> --type github_repo --url <github-url> --output json",
+		"polaris project resource add <project-id> --type local_directory",
 		"Project resources are durable and affect future tasks",
 		"github_repo.resource_ref.url",
 		"references/projects-and-resources-source-map.md",
